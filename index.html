@@ -110,10 +110,11 @@
             <div class="avatar-ring rounded-3xl mb-4 animate-float">
                 <div class="w-36 h-44 sm:w-40 sm:h-48 rounded-[20px] overflow-hidden bg-stone-900 relative">
                     <img 
-                        src="GEM_PHOTO_5EAC17EC-AC8E-46BE-B93A-E94DC323BD58_L0_001_BED6C92B-A17B-4B22-9D0F-721E7B582B89_IMG_7322.heic" 
+                        id="profile-photo"
+                        src="" 
                         alt="รูปโปรไฟล์ ปิ่นเเจ้ ไก่ชน" 
                         class="w-full h-full object-cover object-center"
-                        onerror="this.onerror=null; this.src='https://placehold.co/400x480/291d18/fbbf24?text=%E0%B8%9B%E0%B8%B4%E0%B9%88%E0%B8%99%E0%B9%80%E0%B9%80%E0%B8%88%E0%B9%89+%E0%B9%84%E0%B8%81%E0%B9%88%E0%B8%8A%E0%B8%99';"
+                        onerror="this.onerror=null; this.src='https://placehold.co/400x480/291d18/fbbf24?text=PINJAE+GAMEFOWL';"
                     >
                 </div>
             </div>
@@ -255,10 +256,75 @@
     </div>
 
     <script>
-        /**
-         * แสดงข้อความแจ้งเตือนชั่วคราว (Toast Notification)
-         * @param {string} message - ข้อความที่ต้องการแสดง
-         */
+        (function setProfilePhoto() {
+            const img = document.getElementById('profile-photo');
+            if (!img) return;
+            const svgPhoto = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="400" height="480">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9ec5e8"/>
+      <stop offset="55%" stop-color="#d8c8b8"/>
+      <stop offset="100%" stop-color="#b6875a"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#262629"/>
+      <stop offset="100%" stop-color="#141416"/>
+    </linearGradient>
+    <linearGradient id="feather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#192824"/>
+      <stop offset="60%" stop-color="#243a33"/>
+      <stop offset="100%" stop-color="#111816"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="480" fill="url(#sky)"/>
+  <rect x="0" y="255" width="400" height="225" fill="#c79767"/>
+  <rect x="25" y="105" width="350" height="165" rx="8" fill="#8b664b" opacity="0.72"/>
+  <rect x="42" y="122" width="140" height="105" rx="6" fill="#2c2420" stroke="#d8cfc4" stroke-width="5"/>
+  <rect x="218" y="122" width="140" height="105" rx="6" fill="#2c2420" stroke="#d8cfc4" stroke-width="5"/>
+  <!-- Hair back -->
+  <path d="M122 105 C120 48, 280 48, 278 108 L296 295 L102 292 Z" fill="#5a3b28"/>
+  <path d="M126 112 C124 62, 276 62, 274 114 L288 265 L112 260 Z" fill="#462d1e"/>
+  <!-- Neck & Shirt -->
+  <path d="M174 172 L226 172 L236 218 L164 218 Z" fill="#e5b99b"/>
+  <path d="M95 245 C115 212, 152 205, 174 205 L200 226 L226 205 C254 206, 288 216, 308 255 L335 480 L70 480 Z" fill="url(#shirt)"/>
+  <!-- Face -->
+  <path d="M142 118 C142 76, 258 76, 258 120 C258 156, 236 184, 200 188 C164 184, 142 156, 142 118 Z" fill="#ecc2a5"/>
+  <!-- Bangs -->
+  <path d="M142 112 C148 76, 252 76, 258 112 C244 98, 224 94, 204 96 L196 138 L186 97 C165 98, 150 104, 142 112 Z" fill="#4e3222"/>
+  <path d="M134 115 L146 250 L162 248 L152 125 Z" fill="#6d4932"/>
+  <path d="M266 115 L254 252 L238 250 L248 125 Z" fill="#6d4932"/>
+  <!-- Eyebrows & Eyes -->
+  <path d="M158 118 Q174 112 190 118" stroke="#462d1e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M210 118 Q226 112 242 118" stroke="#462d1e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="174" cy="128" rx="9" ry="5.5" fill="#fff"/>
+  <circle cx="174" cy="128" r="4" fill="#2c1d14"/>
+  <ellipse cx="226" cy="128" rx="9" ry="5.5" fill="#fff"/>
+  <circle cx="226" cy="128" r="4" fill="#2c1d14"/>
+  <!-- Glasses -->
+  <rect x="153" y="114" width="42" height="28" rx="9" fill="none" stroke="#d8cfc4" stroke-width="2.2" opacity="0.85"/>
+  <rect x="205" y="114" width="42" height="28" rx="9" fill="none" stroke="#d8cfc4" stroke-width="2.2" opacity="0.85"/>
+  <line x1="195" y1="126" x2="205" y2="126" stroke="#d8cfc4" stroke-width="2.2" opacity="0.85"/>
+  <!-- Nose & Lips -->
+  <path d="M200 125 L197 146 L204 148" stroke="#b98669" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M187 164 Q200 160 213 164 Q200 172 187 164 Z" fill="#cf7d76"/>
+  <!-- Rooster -->
+  <path d="M115 395 C95 345, 118 282, 178 268 C218 258, 258 272, 272 308 C282 335, 268 385, 232 415 L125 415 Z" fill="url(#feather)"/>
+  <path d="M192 275 C210 232, 245 212, 268 216 C284 218, 288 236, 272 254 C256 270, 235 288, 225 312 Z" fill="#9e2a1c"/>
+  <path d="M255 215 C252 198, 266 192, 274 202 C282 192, 296 198, 294 212 C302 214, 300 226, 286 226 Z" fill="#d92626"/>
+  <circle cx="277" cy="218" r="4" fill="#1a1210"/>
+  <path d="M292 216 L312 222 L292 228 Z" fill="#332b27"/>
+  <!-- Tail feathers -->
+  <path d="M116 355 C72 325, 62 285, 86 268 C78 302, 98 325, 124 342 Z" fill="#1b3a32"/>
+  <path d="M112 372 C65 352, 54 318, 74 300 C72 330, 92 348, 120 360 Z" fill="#234d42"/>
+  <!-- Hands & Legs -->
+  <path d="M242 228 C256 226, 266 238, 260 256 C254 270, 236 272, 224 264 Z" fill="#ecc2a5"/>
+  <path d="M152 385 C172 378, 198 386, 214 402 L192 422 C172 414, 154 404, 152 385 Z" fill="#ecc2a5"/>
+  <path d="M158 412 L144 468" stroke="#9ea69c" stroke-width="9" stroke-linecap="round"/>
+  <path d="M188 416 L178 474" stroke="#9ea69c" stroke-width="9" stroke-linecap="round"/>
+</svg>`;
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgPhoto);
+        })();
+
         let toastTimeout;
         function showToast(message) {
             const toast = document.getElementById('toast');
@@ -275,11 +341,6 @@
             }, 2600);
         }
 
-        /**
-         * ฟังก์ชันคัดลอกข้อความลงคลิปบอร์ดที่รองรับทุกเบราว์เซอร์และ iFrame
-         * @param {string} text - ข้อความที่ต้องการคัดลอก
-         * @param {string} successMessage - ข้อความแจ้งเตือนเมื่อสำเร็จ
-         */
         function copyToClipboardFallback(text, successMessage) {
             try {
                 const textArea = document.createElement("textarea");
@@ -304,16 +365,10 @@
             }
         }
 
-        /**
-         * คัดลอกเบอร์โทรศัพท์ 0623563543
-         */
         function copyPhoneNumber() {
             copyToClipboardFallback("0623563543", "คัดลอกเบอร์ 062-356-3543 เรียบร้อยแล้ว!");
         }
 
-        /**
-         * แชร์หน้าโปรไฟล์ หรือคัดลอกลิงก์หน้าเว็บ
-         */
         function shareProfile() {
             const pageUrl = window.location.href;
             if (navigator.share && !pageUrl.startsWith('about:')) {
