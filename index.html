@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ปิ่นเเจ้ ไก่ชน | ช่องทางติดต่อทั้งหมด</title>
+    <title>ปิ่นเเจ้ ไก่ชน | ช่องทางติดต่อ & เปิดจองลูกไก่</title>
     
-    <!-- โหลด Tailwind CSS สำหรับจัดแต่งความสวยงาม -->
+    <!-- โหลด Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- โหลดฟอนต์ภาษาไทย Prompt และ Anuphan จาก Google Fonts -->
+    <!-- โหลดฟอนต์ภาษาไทย Prompt และ Sarabun จาก Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
     
-    <!-- โหลด Font Awesome สำหรับไอคอนแพลตฟอร์มต่างๆ -->
+    <!-- โหลด Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
@@ -21,18 +21,8 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Anuphan', 'Prompt', 'sans-serif'],
+                        sans: ['Sarabun', 'Prompt', 'sans-serif'],
                         display: ['Prompt', 'sans-serif'],
-                    },
-                    animation: {
-                        'float': 'float 6s ease-in-out infinite',
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-8px)' },
-                        }
                     }
                 }
             }
@@ -40,221 +30,535 @@
     </script>
 
     <style>
-        /* ปรับแต่งพื้นหลังไล่เฉดสีโทนอบอุ่นหรูหราเข้ากับรูปภาพ */
+        /* พื้นหลังโทนมินิมอลสีครีมอบอุ่นสบายตา */
         body {
-            background: radial-gradient(circle at 15% 15%, #3d241c 0%, #1c1311 45%, #0f0b0a 100%);
+            background: linear-gradient(160deg, #FAF6F0 0%, #F5EFE6 55%, #EDE4D8 100%);
             min-height: 100vh;
-            color: #f8fafc;
+            color: #2C221E;
             overflow-x: hidden;
         }
 
-        /* เอฟเฟกต์กระจกฝ้า (Glassmorphism) */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.06);
+        /* การ์ดหลักสไตล์มินิมอล */
+        .minimal-card {
+            background: rgba(255, 253, 251, 0.96);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+            border: 1px solid #E5DDD3;
+            box-shadow: 0 20px 45px -15px rgba(74, 53, 41, 0.12);
         }
 
-        /* สไตล์ปุ่มลิงก์แต่ละช่องทาง */
+        /* เอฟเฟกต์ปุ่มกด */
         .link-btn {
-            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .link-btn:hover {
-            transform: translateY(-3px) scale(1.015);
-            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -6px rgba(74, 53, 41, 0.14);
         }
         .link-btn:active {
-            transform: scale(0.98);
+            transform: scale(0.985);
         }
 
-        /* วงแหวนแสงรอบรูปโปรไฟล์ */
-        .avatar-ring {
-            background: linear-gradient(135deg, #f59e0b, #ef4444, #ec4899, #8b5cf6);
-            padding: 4px;
-            box-shadow: 0 10px 30px rgba(239, 68, 68, 0.35);
+        /* สไลด์ภาพแนวตั้งขนาดสมส่วน */
+        .review-track {
+            display: flex;
+            transition: transform 0.38s cubic-bezier(0.25, 0.8, 0.25, 1);
+            will-change: transform;
+        }
+        .review-slide {
+            flex: 0 0 100%;
+            width: 100%;
         }
 
-        /* ป้องกันการเลือกข้อความโดยไม่ตั้งใจเพื่อความรู้สึกเหมือนแอปพลิเคชัน */
+        /* ลูกเล่นแสงสีทองวิ่งผ่านกล่องยืนยันบัญชี */
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-140%) skewX(-20deg); }
+            45%, 100% { transform: translateX(240%) skewX(-20deg); }
+        }
+
+        @keyframes pulseBorderGlow {
+            0%, 100% {
+                border-color: #D97706;
+                box-shadow: 0 4px 14px -2px rgba(217, 119, 6, 0.22);
+            }
+            50% {
+                border-color: #F59E0B;
+                box-shadow: 0 6px 20px -2px rgba(245, 158, 11, 0.38);
+            }
+        }
+
+        .account-highlight-box {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+            border: 1.5px solid #D97706;
+            animation: pulseBorderGlow 3s ease-in-out infinite;
+        }
+
+        .account-highlight-box::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.78) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            animation: shimmerSweep 3.4s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalPop 0.22s ease-out forwards;
+        }
+
         .no-select {
             user-select: none;
             -webkit-user-select: none;
         }
     </style>
 </head>
-<body class="flex flex-col items-center justify-center p-4 sm:p-6 md:p-8 relative">
+<body class="flex flex-col items-center justify-center p-4 sm:p-6 relative">
 
-    <!-- องค์ประกอบแสงตกแต่งพื้นหลัง (Ambient Glow) -->
-    <div class="fixed top-[-10%] left-[-10%] w-72 h-72 sm:w-96 sm:h-96 bg-amber-600/20 rounded-full blur-[100px] pointer-events-none"></div>
-    <div class="fixed bottom-[-10%] right-[-10%] w-72 h-72 sm:w-96 sm:h-96 bg-rose-600/20 rounded-full blur-[100px] pointer-events-none"></div>
+    <!-- องค์ประกอบแสงตกแต่งพื้นหลังโทนอบอุ่น -->
+    <div class="fixed top-[-10%] left-[-10%] w-80 h-80 bg-[#E6D5C3]/50 rounded-full blur-[90px] pointer-events-none"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-80 h-80 bg-[#DFC7B0]/40 rounded-full blur-[90px] pointer-events-none"></div>
 
     <!-- กล่องหลัก (Main Profile Card) -->
-    <main class="w-full max-w-md glass-card rounded-3xl p-6 sm:p-8 relative z-10 my-auto">
+    <main class="w-full max-w-[420px] mx-auto minimal-card rounded-3xl p-5 sm:p-6 relative z-10 my-auto">
         
-        <!-- ปุ่มแชร์ลิงก์หน้าเว็บมุมขวาบน -->
-        <div class="flex justify-between items-center mb-4">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30 no-select">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                พร้อมติดต่อ
+        <!-- แถบสถานะด้านบนสุดและปุ่มแชร์ -->
+        <div class="flex justify-between items-center mb-3.5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#F3ECE4] text-[#7A543E] border border-[#E2D5C6] no-select">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                ลูกไก่ S600 S900 โกวเซ้มฟาร์ม100%
             </span>
-            <button onclick="shareProfile()" aria-label="แชร์หน้าโปรไฟล์นี้" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-white/90 transition-colors cursor-pointer">
+            <button onclick="shareProfile()" type="button" aria-label="แชร์หน้าโปรไฟล์นี้" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#F5EFE8] hover:bg-[#EAE0D5] text-[#5C4438] border border-[#E2D5C6] transition-colors cursor-pointer">
                 <i class="fa-solid fa-share-nodes"></i>
                 <span>แชร์ลิงก์</span>
             </button>
         </div>
 
-        <!-- ส่วนรูปโปรไฟล์และข้อมูลแนะนำตัว -->
-        <header class="flex flex-col items-center text-center mb-7">
-            <!-- กรอบรูปภาพโปรไฟล์ -->
-            <div class="avatar-ring rounded-3xl mb-4 animate-float">
-                <div class="w-36 h-44 sm:w-40 sm:h-48 rounded-[20px] overflow-hidden bg-stone-900 relative">
-                    <img 
-                        src="pin.jpg" 
-                        alt="รูปโปรไฟล์ ปิ่นเเจ้ ไก่ชน" 
-                        class="w-full h-full object-cover object-top"
-                        onerror="this.onerror=null; this.src='https://placehold.co/400x480/291d18/fbbf24?text=PINJAE+GAMEFOWL';"
-                    >
+        <!-- ส่วนหัว: ชื่อร้าน + สไลด์ภาพแนวตั้งขนาดพอดีสมส่วน + กล่องยืนยันชื่อบัญชี -->
+        <header class="flex flex-col items-center text-center mb-4">
+            
+            <!-- ชื่อร้านหลักด้านบนเหนือรูปภาพ -->
+            <div class="flex items-center justify-center gap-2 mb-3">
+                <h1 class="font-display font-bold text-2xl sm:text-[26px] text-[#2C221E] tracking-tight">
+                    ปิ่นเเจ้ ไก่ชน
+                </h1>
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-500/15 text-amber-600" title="ยืนยันตัวตนแล้ว">
+                    <i class="fa-solid fa-circle-check text-base"></i>
+                </span>
+            </div>
+
+            <!-- กรอบสไลด์ภาพแนวตั้งขนาดกะทัดรัดพอดีตา (max-w-[265px] aspect-[4/5] max-h-[330px]) -->
+            <div class="w-full max-w-[265px] mx-auto mb-3.5">
+                <div class="relative rounded-2xl overflow-hidden border border-[#EAE2D6] bg-[#FAF7F2] shadow-sm" id="review-carousel">
+                    <div id="review-track" class="review-track">
+                        
+                        <!-- ภาพที่ 1 -->
+                        <div class="review-slide relative aspect-[4/5] max-h-[330px] cursor-pointer bg-[#FAF7F2]" onclick="openLightbox(this)">
+                            <img src="review1.jpg" 
+                                 alt="ภาพที่ 1" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/640x800/FAF7F2/8C583A?text=Review+1+(review1.jpg)';">
+                        </div>
+
+                        <!-- ภาพที่ 2 -->
+                        <div class="review-slide relative aspect-[4/5] max-h-[330px] cursor-pointer bg-[#F5EFE6]" onclick="openLightbox(this)">
+                            <img src="review2.jpg" 
+                                 alt="ภาพที่ 2" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/640x800/F5EFE6/8C583A?text=Review+2+(review2.jpg)';">
+                        </div>
+
+                        <!-- ภาพที่ 3 -->
+                        <div class="review-slide relative aspect-[4/5] max-h-[330px] cursor-pointer bg-[#EFE7DC]" onclick="openLightbox(this)">
+                            <img src="review3.jpg" 
+                                 alt="ภาพที่ 3" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/640x800/EFE7DC/8C583A?text=Review+3+(review3.jpg)';">
+                        </div>
+
+                        <!-- ภาพที่ 4 -->
+                        <div class="review-slide relative aspect-[4/5] max-h-[330px] cursor-pointer bg-[#EAE0D2]" onclick="openLightbox(this)">
+                            <img src="review4.jpg" 
+                                 alt="ภาพที่ 4" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/640x800/EAE0D2/8C583A?text=Review+4+(review4.jpg)';">
+                        </div>
+
+                        <!-- ภาพที่ 5 -->
+                        <div class="review-slide relative aspect-[4/5] max-h-[330px] cursor-pointer bg-[#E5D9C8]" onclick="openLightbox(this)">
+                            <img src="review5.jpg" 
+                                 alt="ภาพที่ 5" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/640x800/E5D9C8/8C583A?text=Review+5+(review5.jpg)';">
+                        </div>
+
+                    </div>
+
+                    <!-- ปุ่มลูกศรเลื่อนซ้าย (ก่อนหน้า) -->
+                    <button type="button" 
+                            onclick="moveReviewSlide(-1)" 
+                            aria-label="ภาพก่อนหน้า"
+                            class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/85 hover:bg-white text-[#2C221E] shadow-md flex items-center justify-center transition-all cursor-pointer z-10">
+                        <i class="fa-solid fa-chevron-left text-[11px]"></i>
+                    </button>
+
+                    <!-- ปุ่มลูกศรเลื่อนขวา (ถัดไป) -->
+                    <button type="button" 
+                            onclick="moveReviewSlide(1)" 
+                            aria-label="ภาพถัดไป"
+                            class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/85 hover:bg-white text-[#2C221E] shadow-md flex items-center justify-center transition-all cursor-pointer z-10">
+                        <i class="fa-solid fa-chevron-right text-[11px]"></i>
+                    </button>
+                </div>
+
+                <!-- จุดบอกตำแหน่งภาพด้านล่าง 5 จุด -->
+                <div id="review-dots" class="flex items-center justify-center gap-1.5 mt-2.5">
+                    <button type="button" onclick="goToReviewSlide(0)" aria-label="ภาพที่ 1" class="w-4 h-1.5 rounded-full bg-[#8C583A] transition-all cursor-pointer"></button>
+                    <button type="button" onclick="goToReviewSlide(1)" aria-label="ภาพที่ 2" class="w-1.5 h-1.5 rounded-full bg-[#D6C7B8] transition-all cursor-pointer"></button>
+                    <button type="button" onclick="goToReviewSlide(2)" aria-label="ภาพที่ 3" class="w-1.5 h-1.5 rounded-full bg-[#D6C7B8] transition-all cursor-pointer"></button>
+                    <button type="button" onclick="goToReviewSlide(3)" aria-label="ภาพที่ 4" class="w-1.5 h-1.5 rounded-full bg-[#D6C7B8] transition-all cursor-pointer"></button>
+                    <button type="button" onclick="goToReviewSlide(4)" aria-label="ภาพที่ 5" class="w-1.5 h-1.5 rounded-full bg-[#D6C7B8] transition-all cursor-pointer"></button>
                 </div>
             </div>
 
-            <!-- ชื่อโปรไฟล์ -->
-            <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white flex items-center justify-center gap-2">
-                <span>ปิ่นเเจ้ ไก่ชน</span>
-                <i class="fa-solid fa-circle-check text-sky-400 text-lg" title="บัญชีทางการ"></i>
-            </h1>
-
-            <!-- กล่องเน้นย้ำชื่อบัญชีเพื่อความปลอดภัยและป้องกันมิจฉาชีพ -->
-            <div class="mt-3 px-4 py-2.5 rounded-2xl bg-amber-500/15 border border-amber-400/40 shadow-inner max-w-xs w-full">
-                <p class="text-amber-300 font-semibold text-sm sm:text-base flex items-center justify-center gap-1.5 tracking-wide">
-                    <i class="fa-solid fa-shield-halved text-amber-400"></i>
-                    <span>บัญชี นิอร รักเป็นกลาง เท่านั้น</span>
-                </p>
+            <!-- กล่องยืนยันชื่อบัญชีเต็มความกว้าง (w-full) รับกับกรอบภาพและปุ่มด้านล่าง -->
+            <div class="w-full">
+                <div class="account-highlight-box px-4 py-2.5 rounded-2xl w-full text-center">
+                    <p class="relative z-10 text-[11px] font-medium text-[#92400E] mb-0.5">
+                        โปรดเช็กชื่อบัญชีทุกครั้งก่อนโอน
+                    </p>
+                    <p class="relative z-10 text-[#78350F] font-display font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 tracking-wide">
+                        <i class="fa-solid fa-shield-halved text-amber-600 text-xs shrink-0"></i>
+                        <span>บัญชี <span class="underline decoration-amber-500 decoration-2 underline-offset-2 text-[#451A03]">นิอร รักเป็นกลาง</span> เท่านั้น</span>
+                    </p>
+                </div>
             </div>
         </header>
 
-        <!-- รายการปุ่มช่องทางติดต่อทั้งหมด (Read-Only Links) -->
-        <section class="space-y-3.5" aria-label="ช่องทางการติดต่อ">
+        <!-- รายการปุ่มช่องทางติดต่อทั้ง 6 ช่องทางพร้อมสีประจำแต่ละแอป -->
+        <section class="space-y-2.5" aria-label="ช่องทางการติดต่อและจองลูกไก่">
 
-            <!-- 1. Facebook (หลัก) -->
-            <a href="https://www.facebook.com/share/1Fmw2T6VvH/?mibextid=wwXIfr" 
+            <!-- 1. LINE ส่วนตัว -->
+            <a href="https://line.me/ti/p/uqDge92i35" 
                target="_blank" 
                rel="noopener noreferrer"
-               class="link-btn group flex items-center justify-between w-full p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-[#1877F2] to-[#0d65d9] border border-blue-400/30 text-white">
+               class="link-btn group flex items-center justify-between w-full p-3.5 rounded-2xl bg-[#ECFDF3] hover:bg-[#DCFCE7] border border-[#A7F3D0] text-[#14532D]">
                 <div class="flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-xl group-hover:scale-105 transition-transform">
-                        <i class="fa-brands fa-facebook-f text-white"></i>
+                    <div class="w-10 h-10 rounded-xl bg-[#06C755] text-white flex items-center justify-center text-xl shadow-sm shadow-[#06C755]/25 group-hover:scale-105 transition-transform shrink-0">
+                        <i class="fa-brands fa-line"></i>
                     </div>
                     <div class="text-left">
-                        <div class="font-semibold text-base leading-tight flex items-center gap-2">
-                            <span>Facebook (เฟสหลัก)</span>
-                        </div>
-                        <div class="text-xs text-blue-100 mt-0.5">กดเพิ่มเพื่อน / ทักแชทข้อความ</div>
+                        <div class="font-display font-semibold text-sm sm:text-base leading-tight text-[#14532D]">LINE ส่วนตัว</div>
+                        <div class="text-xs text-[#166534]/80 mt-0.5">แอดไลน์ / ทักแชทจองลูกไก่โดยตรง</div>
                     </div>
                 </div>
-                <div class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-white group-hover:bg-white/25 transition-colors">
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                <div class="w-7 h-7 rounded-full bg-[#06C755]/15 flex items-center justify-center text-[#059669] group-hover:bg-[#06C755]/25 transition-colors shrink-0 ml-2">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
                 </div>
             </a>
 
-            <!-- 2. TikTok -->
-            <a href="https://www.tiktok.com/@kai.pin.pin?_r=1&_t=ZS-9ByWkWNKv7l" 
-               target="_blank" 
-               rel="noopener noreferrer"
-               class="link-btn group flex items-center justify-between w-full p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-zinc-900 via-neutral-900 to-zinc-800 border border-white/15 hover:border-pink-500/50 text-white">
-                <div class="flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-xl bg-black flex items-center justify-center text-xl shadow-inner border border-white/10 group-hover:scale-105 transition-transform">
-                        <i class="fa-brands fa-tiktok text-white drop-shadow-[2px_2px_0px_#fe2c55]"></i>
-                    </div>
-                    <div class="text-left">
-                        <div class="font-semibold text-base leading-tight">TikTok</div>
-                        <div class="text-xs text-zinc-400 mt-0.5">@kai.pin.pin • กดติดตามคลิปใหม่ๆ</div>
-                    </div>
-                </div>
-                <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400 group-hover:text-white group-hover:bg-white/10 transition-colors">
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                </div>
-            </a>
-
-            <!-- 3. Facebook (สำรอง) -->
-            <a href="https://www.facebook.com/share/1AFSAfWVEa/?mibextid=wwXIfr" 
-               target="_blank" 
-               rel="noopener noreferrer"
-               class="link-btn group flex items-center justify-between w-full p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-sky-600/90 to-indigo-600/90 border border-sky-300/25 text-white">
-                <div class="flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center text-xl group-hover:scale-105 transition-transform">
-                        <i class="fa-brands fa-facebook text-white"></i>
-                    </div>
-                    <div class="text-left">
-                        <div class="font-semibold text-base leading-tight">Facebook (เฟสสำรอง)</div>
-                        <div class="text-xs text-sky-100 mt-0.5">ช่องทางสำรองสำหรับติดต่อ</div>
-                    </div>
-                </div>
-                <div class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-white group-hover:bg-white/25 transition-colors">
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                </div>
-            </a>
-
-            <!-- 4. LINE OpenChat -->
+            <!-- 2. LINE OpenChat -->
             <a href="https://line.me/ti/g2/JoCn4VC9s42uwtcsG9x7iP331nzVVIDBKED55Q?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" 
                target="_blank" 
                rel="noopener noreferrer"
-               class="link-btn group flex items-center justify-between w-full p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-[#06C755] to-[#05a847] border border-emerald-300/30 text-white">
+               class="link-btn group flex items-center justify-between w-full p-3.5 rounded-2xl bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] text-[#14532D]">
                 <div class="flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">
-                        <i class="fa-brands fa-line text-white"></i>
+                    <div class="w-10 h-10 rounded-xl bg-[#00B900] flex items-center justify-center shadow-sm shadow-[#00B900]/25 group-hover:scale-105 transition-transform shrink-0">
+                        <!-- โลโก้สัญลักษณ์ LINE OpenChat -->
+                        <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect x="2" y="2" width="32" height="32" rx="9" fill="#00B900"/>
+                            <path d="M10.5 11.5C10.5 10.3954 11.3954 9.5 12.5 9.5H23.5C24.6046 9.5 25.5 10.3954 25.5 11.5V22.5L21.5 26.5H12.5C11.3954 26.5 10.5 25.6046 10.5 24.5V11.5Z" fill="white"/>
+                            <path d="M21.5 26.5V23.5C21.5 22.9477 21.9477 22.5 22.5 22.5H25.5L21.5 26.5Z" fill="#A5E8A5"/>
+                            <rect x="14" y="14.5" width="8" height="2" rx="1" fill="#00B900"/>
+                            <rect x="14" y="18.5" width="5.5" height="2" rx="1" fill="#00B900"/>
+                        </svg>
                     </div>
                     <div class="text-left">
-                        <div class="font-semibold text-base leading-tight">LINE OpenChat</div>
-                        <div class="text-xs text-emerald-50 mt-0.5">เข้าร่วมกลุ่มพูดคุย / สอบถาม</div>
+                        <div class="font-display font-semibold text-sm sm:text-base leading-tight text-[#14532D]">LINE OpenChat</div>
+                        <div class="text-xs text-[#15803D]/80 mt-0.5">เข้ากลุ่มพูดคุย • อัปเดตลูกไก่เปิดจอง</div>
                     </div>
                 </div>
-                <div class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-white group-hover:bg-white/25 transition-colors">
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                <div class="w-7 h-7 rounded-full bg-[#00B900]/15 flex items-center justify-center text-[#15803D] group-hover:bg-[#00B900]/25 transition-colors shrink-0 ml-2">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
                 </div>
             </a>
 
-            <!-- 5. โทรศัพท์ + ปุ่มคัดลอกเบอร์ -->
-            <div class="link-btn flex items-center justify-between w-full p-2.5 sm:p-3 rounded-2xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-400/30 text-white">
-                <a href="tel:0623563543" class="flex items-center gap-3.5 flex-1 p-1 rounded-xl hover:bg-white/5 transition-colors">
-                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-lg text-stone-950 shadow-md">
+            <!-- 3. โทรติดต่อโดยตรง + ปุ่มคัดลอกเบอร์ -->
+            <div class="link-btn flex items-center justify-between w-full p-2.5 sm:p-3 rounded-2xl bg-[#FFFBEB] hover:bg-[#FEF3C7]/70 border border-[#FDE68A] text-[#78350F]">
+                <a href="tel:0623563543" class="flex items-center gap-3.5 flex-1 p-0.5 rounded-xl">
+                    <div class="w-10 h-10 rounded-xl bg-[#B45309] text-white flex items-center justify-center text-base shadow-sm shadow-[#B45309]/25 shrink-0">
                         <i class="fa-solid fa-phone-volume"></i>
                     </div>
                     <div class="text-left">
-                        <div class="font-semibold text-base leading-tight text-amber-200">โทรติดต่อโดยตรง</div>
-                        <div class="text-sm font-mono font-semibold text-white tracking-wider mt-0.5">062-356-3543</div>
+                        <div class="font-display font-semibold text-sm leading-tight text-[#78350F]">โทรติดต่อโดยตรง</div>
+                        <div class="text-sm font-mono font-bold text-[#B45309] tracking-wider mt-0.5">062-356-3543</div>
                     </div>
                 </a>
                 
-                <!-- ปุ่มคัดลอกเบอร์โทรศัพท์ -->
                 <button onclick="copyPhoneNumber()" 
                         type="button"
                         title="คัดลอกเบอร์โทรศัพท์"
-                        class="ml-2 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:bg-white/30 text-amber-200 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer shrink-0">
+                        class="ml-2 px-3 py-2 rounded-xl bg-[#FDE68A]/70 hover:bg-[#FCD34D]/80 text-[#78350F] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0">
                     <i class="fa-regular fa-copy"></i>
                     <span>คัดลอก</span>
                 </button>
             </div>
 
+            <!-- 4. Facebook (เฟสหลัก) -->
+            <a href="https://www.facebook.com/profile.php?id=61595856744786" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="link-btn group flex items-center justify-between w-full p-3.5 rounded-2xl bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-[#1E3A8A]">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-[#1877F2] text-white flex items-center justify-center text-lg shadow-sm shadow-[#1877F2]/25 group-hover:scale-105 transition-transform shrink-0">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-display font-semibold text-sm sm:text-base leading-tight text-[#1E3A8A]">Facebook (เฟสหลัก)</div>
+                        <div class="text-xs text-[#1D4ED8]/80 mt-0.5">ปิ่นเเจ้ ไก่ชน • ติดตามผลงานและไลฟ์สด</div>
+                    </div>
+                </div>
+                <div class="w-7 h-7 rounded-full bg-[#1877F2]/15 flex items-center justify-center text-[#1877F2] group-hover:bg-[#1877F2]/25 transition-colors shrink-0 ml-2">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                </div>
+            </a>
+
+            <!-- 5. Facebook (เฟสสำรอง) -->
+            <a href="https://www.facebook.com/share/1AFSAfWVEa/?mibextid=wwXIfr" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="link-btn group flex items-center justify-between w-full p-3.5 rounded-2xl bg-[#F0F9FF] hover:bg-[#E0F2FE] border border-[#BAE6FD] text-[#0C4A6E]">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-[#0284C7] text-white flex items-center justify-center text-lg shadow-sm shadow-[#0284C7]/25 group-hover:scale-105 transition-transform shrink-0">
+                        <i class="fa-brands fa-facebook"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-display font-semibold text-sm sm:text-base leading-tight text-[#0C4A6E]">Facebook (เฟสสำรอง)</div>
+                        <div class="text-xs text-[#0369A1]/80 mt-0.5">สำรองติดต่อ</div>
+                    </div>
+                </div>
+                <div class="w-7 h-7 rounded-full bg-[#0284C7]/15 flex items-center justify-center text-[#0284C7] group-hover:bg-[#0284C7]/25 transition-colors shrink-0 ml-2">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                </div>
+            </a>
+
+            <!-- 6. TikTok -->
+            <a href="https://www.tiktok.com/@kai.pin.pin?_r=1&_t=ZS-9ByWkWNKv7l" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="link-btn group flex items-center justify-between w-full p-3.5 rounded-2xl bg-[#F4F4F5] hover:bg-[#E4E4E7] border border-[#D4D4D8] text-[#18181B]">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-[#18181B] text-white flex items-center justify-center text-lg shadow-sm shadow-black/20 group-hover:scale-105 transition-transform shrink-0">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-display font-semibold text-sm sm:text-base leading-tight text-[#18181B]">TikTok</div>
+                        <div class="text-xs text-[#52525B] mt-0.5">ติดตามคลิปอัปเดตใหม่ๆ</div>
+                    </div>
+                </div>
+                <div class="w-7 h-7 rounded-full bg-[#18181B]/10 flex items-center justify-center text-[#18181B] group-hover:bg-[#18181B]/20 transition-colors shrink-0 ml-2">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                </div>
+            </a>
+
         </section>
 
-        <!-- ส่วนท้ายการ์ด (Footer) -->
-        <footer class="mt-7 pt-5 border-t border-white/10 text-center">
-            <p class="text-xs text-stone-400">
-                กดที่ไอคอนหรือปุ่มด้านบนเพื่อเข้าสู่ช่องทางนั้นๆ ได้ทันที
+        <!-- ส่วนท้ายการ์ด -->
+        <footer class="mt-5 pt-3.5 border-t border-[#E5DDD3] text-center">
+            <p class="text-xs text-[#8C7A6B]">
+                ปิ่นเเจ้ ไก่ชน • กดที่ปุ่มด้านบนเพื่อเข้าสู่ช่องทางนั้นๆ ได้ทันที
             </p>
         </footer>
     </main>
 
-    <!-- กล่องแจ้งเตือนแบบ Toast (แทนการใช้ alert) -->
+    <!-- หน้าต่างขยายดูรูปภาพขนาดใหญ่ (Lightbox Modal) -->
+    <div id="lightbox-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-[#1C1613]/90 backdrop-blur-md">
+        <div class="modal-animate relative max-w-lg w-full flex flex-col items-center">
+            <button onclick="closeLightbox()" type="button" aria-label="ปิดรูปขยาย" class="self-end mb-2 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+                <span>ปิดรูปขยาย</span>
+            </button>
+            <div class="w-full rounded-2xl overflow-hidden border border-white/15 bg-[#2C221E] shadow-2xl">
+                <img id="lightbox-img" src="" alt="รูปขยาย" class="w-full max-h-[80vh] object-contain mx-auto">
+            </div>
+        </div>
+    </div>
+
+    <!-- กล่องแจ้งเตือนแบบ Toast -->
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
-        <div class="flex items-center gap-2.5 px-5 py-3 rounded-full bg-stone-900/95 text-white text-sm font-medium shadow-2xl border border-white/15 backdrop-blur-md">
+        <div class="flex items-center gap-2.5 px-5 py-3 rounded-full bg-[#2C221E] text-white text-sm font-medium shadow-xl">
             <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
             <span id="toast-message">คัดลอกเรียบร้อยแล้ว</span>
         </div>
     </div>
 
     <script>
+        /**
+         * ระบบควบคุมสไลด์ภาพแนวตั้งด้านบนสุด (เลื่อนอัตโนมัติทุก 3 วินาที ปัดนิ้วซ้าย-ขวา และจุดบอกตำแหน่ง)
+         */
+        let currentReviewIndex = 0;
+        let autoPlayTimer = null;
+        const AUTO_PLAY_INTERVAL = 3000;
+
+        function getTotalReviewSlides() {
+            const track = document.getElementById('review-track');
+            return track ? track.children.length : 0;
+        }
+
+        function updateReviewSliderUI() {
+            const track = document.getElementById('review-track');
+            const dotsContainer = document.getElementById('review-dots');
+            const total = getTotalReviewSlides();
+
+            if (!track || total === 0) return;
+
+            if (currentReviewIndex < 0) currentReviewIndex = total - 1;
+            if (currentReviewIndex >= total) currentReviewIndex = 0;
+
+            track.style.transform = `translateX(-${currentReviewIndex * 100}%)`;
+
+            if (dotsContainer) {
+                dotsContainer.innerHTML = '';
+                for (let i = 0; i < total; i++) {
+                    const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.setAttribute('aria-label', `ภาพที่ ${i + 1}`);
+                    dot.onclick = () => goToReviewSlide(i);
+                    dot.className = i === currentReviewIndex
+                        ? 'w-4 h-1.5 rounded-full bg-[#8C583A] transition-all cursor-pointer'
+                        : 'w-1.5 h-1.5 rounded-full bg-[#D6C7B8] hover:bg-[#B8A696] transition-all cursor-pointer';
+                    dotsContainer.appendChild(dot);
+                }
+            }
+        }
+
+        function startReviewAutoPlay() {
+            stopReviewAutoPlay();
+            autoPlayTimer = setInterval(() => {
+                currentReviewIndex += 1;
+                updateReviewSliderUI();
+            }, AUTO_PLAY_INTERVAL);
+        }
+
+        function stopReviewAutoPlay() {
+            if (autoPlayTimer) {
+                clearInterval(autoPlayTimer);
+                autoPlayTimer = null;
+            }
+        }
+
+        function resetReviewAutoPlay() {
+            startReviewAutoPlay();
+        }
+
+        function moveReviewSlide(step) {
+            currentReviewIndex += step;
+            updateReviewSliderUI();
+            resetReviewAutoPlay();
+        }
+
+        function goToReviewSlide(index) {
+            currentReviewIndex = index;
+            updateReviewSliderUI();
+            resetReviewAutoPlay();
+        }
+
+        // รองรับการปัดนิ้วซ้าย-ขวา (Touch Swipe) และหยุดชั่วคราวขณะแตะค้างหรือวางเมาส์
+        (function setupReviewCarouselControls() {
+            const carousel = document.getElementById('review-carousel');
+            if (!carousel) return;
+
+            let startX = 0;
+            let isSwiping = false;
+
+            carousel.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+                isSwiping = true;
+                stopReviewAutoPlay();
+            }, { passive: true });
+
+            carousel.addEventListener('touchend', (e) => {
+                if (!isSwiping) return;
+                const endX = e.changedTouches[0].clientX;
+                const diffX = startX - endX;
+
+                if (Math.abs(diffX) > 40) {
+                    if (diffX > 0) {
+                        currentReviewIndex += 1;
+                    } else {
+                        currentReviewIndex -= 1;
+                    }
+                    updateReviewSliderUI();
+                }
+                isSwiping = false;
+                startReviewAutoPlay();
+            }, { passive: true });
+
+            carousel.addEventListener('mouseenter', stopReviewAutoPlay);
+            carousel.addEventListener('mouseleave', () => {
+                const lightbox = document.getElementById('lightbox-modal');
+                if (lightbox && lightbox.classList.contains('hidden')) {
+                    startReviewAutoPlay();
+                }
+            });
+
+            // เริ่มเล่นสไลด์อัตโนมัติทันทีที่เปิดหน้าเว็บ
+            startReviewAutoPlay();
+        })();
+
+        /**
+         * เปิดหน้าต่างขยายดูรูปภาพขนาดใหญ่ (Lightbox)
+         */
+        function openLightbox(btnElement) {
+            const img = btnElement.querySelector('img');
+            if (!img) return;
+            stopReviewAutoPlay();
+            const lightbox = document.getElementById('lightbox-modal');
+            const lightboxImg = document.getElementById('lightbox-img');
+
+            lightboxImg.src = img.src;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+        }
+
+        /**
+         * ปิดหน้าต่างขยายดูรูปภาพ
+         */
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox-modal');
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            startReviewAutoPlay();
+        }
+
+        document.getElementById('lightbox-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        /**
+         * แสดงกล่องแจ้งเตือนชั่วคราว (Toast)
+         */
         let toastTimeout;
         function showToast(message) {
             const toast = document.getElementById('toast');
@@ -271,6 +575,9 @@
             }, 2600);
         }
 
+        /**
+         * ฟังก์ชันคัดลอกข้อความลงคลิปบอร์ดที่รองรับทุกเบราว์เซอร์และ iFrame
+         */
         function copyToClipboardFallback(text, successMessage) {
             try {
                 const textArea = document.createElement("textarea");
@@ -300,17 +607,17 @@
         }
 
         function shareProfile() {
-            const pageUrl = window.location.href;
-            if (navigator.share && !pageUrl.startsWith('about:')) {
+            const shareUrl = "https://kaipin-liart.vercel.app/";
+            if (navigator.share) {
                 navigator.share({
-                    title: 'ปิ่นเเจ้ ไก่ชน | ช่องทางติดต่อทั้งหมด',
-                    text: 'ปิ่นเเจ้ ไก่ชน (บัญชี นิอร รักเป็นกลาง เท่านั้น) รวมช่องทางติดต่อทั้งหมด',
-                    url: pageUrl
+                    title: 'ปิ่นเเจ้ ไก่ชน | ช่องทางติดต่อ & เปิดจองลูกไก่',
+                    text: 'ปิ่นเเจ้ ไก่ชน (บัญชี นิอร รักเป็นกลาง เท่านั้น) รวมช่องทางติดต่อและเปิดจองลูกไก่สายพันธุ์แท้',
+                    url: shareUrl
                 }).catch(() => {
-                    copyToClipboardFallback(pageUrl, "คัดลอกลิงก์หน้าโปรไฟล์เรียบร้อยแล้ว!");
+                    copyToClipboardFallback(shareUrl, "คัดลอกลิงก์หน้าโปรไฟล์เรียบร้อยแล้ว!");
                 });
             } else {
-                copyToClipboardFallback(pageUrl, "คัดลอกลิงก์หน้าโปรไฟล์เรียบร้อยแล้ว!");
+                copyToClipboardFallback(shareUrl, "คัดลอกลิงก์หน้าโปรไฟล์เรียบร้อยแล้ว!");
             }
         }
     </script>
